@@ -130,7 +130,7 @@
         {id:0,name:'قميص',on:true,col:'#dfe7ef',w:0.075,h:0.22,ph:0.2},
         {id:1,name:'فوطة',on:true,col:'#c9b39a',w:0.090,h:0.15,ph:1.4},
         {id:2,name:'شراب',on:true,col:'#8fa3b8',w:0.032,h:0.13,ph:2.6},
-        {id:3,name:'ملاءة',on:true,col:'#e8e2d6',w:0.120,h:0.26,ph:3.7},
+        {id:3,name:'ملاءة',on:true,col:'#e8e2d6',w:0.115,h:0.22,ph:3.7},
         {id:4,name:'فانلة',on:true,col:'#b9c7cf',w:0.060,h:0.18,ph:5.0}
       ];
     }
@@ -151,7 +151,8 @@
   /* position of item i on the line */
   function linePos(g,i){
     var f=0.12+i*0.185;
-    return {x:g.line.x1+(g.line.x2-g.line.x1)*f, y:g.line.y1+(g.line.y2-g.line.y1)*f};
+    var sag=g.H*0.030*(4*f*(1-f));
+    return {x:g.line.x1+(g.line.x2-g.line.x1)*f, y:g.line.y1+(g.line.y2-g.line.y1)*f+sag};
   }
   function itemCenter(g,it){
     if(it.on){
@@ -316,13 +317,17 @@
     }
 
     /* wall lamp */
-    var lx=W*0.90, ly=g.skyBottom+H*0.03;
+    var lx=W*0.115, ly=g.skyBottom+H*0.028;
     S.fillStyle='#2b333a';
-    rr(lx-W*0.020,ly,W*0.040,H*0.030,3);S.fill();
+    rr(lx-W*0.004,ly-H*0.020,W*0.008,H*0.026,2);S.fill();
+    S.beginPath();
+    S.moveTo(lx-W*0.026,ly+H*0.020);S.lineTo(lx+W*0.026,ly+H*0.020);
+    S.lineTo(lx+W*0.014,ly+H*0.004);S.lineTo(lx-W*0.014,ly+H*0.004);
+    S.closePath();S.fill();
     if(lightOn){
       S.fillStyle='rgba(255,226,170,.92)';
-      rr(lx-W*0.014,ly+H*0.028,W*0.028,H*0.006,2);S.fill();
-      var gl=S.createRadialGradient(lx,ly+H*0.03,6,lx,ly+H*0.03,W*0.46);
+      rr(lx-W*0.018,ly+H*0.020,W*0.036,H*0.006,2);S.fill();
+      var gl=S.createRadialGradient(lx,ly+H*0.03,6,lx,ly+H*0.03,W*0.52);
       gl.addColorStop(0,'rgba(255,220,160,.26)');gl.addColorStop(1,'rgba(255,220,160,0)');
       S.fillStyle=gl;S.fillRect(0,g.skyBottom,W,g.floorY-g.skyBottom);
     }
