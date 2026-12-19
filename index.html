@@ -163,7 +163,7 @@
     var idx=0;
     for(var i=0;i<items.length;i++){ if(items[i]===it) break; if(!items[i].on) idx++; }
     var b=g.basket;
-    return {x:b.x-b.r*0.5+idx*(b.r*0.42), y:b.y-b.r*0.30, top:{x:b.x,y:b.y}};
+    return {x:b.x+(idx-0.6)*b.r*0.30, y:b.y-b.r*0.10, top:{x:b.x,y:b.y}};
   }
 
   /* ---------- sound ---------- */
@@ -399,7 +399,7 @@
       var idx=0;
       for(var j=0;j<ii;j++) if(!items[j].on) idx++;
       var c=itemCenter(g,it);
-      drawItem(g,it,c.x,c.y,1.35,0.78);
+      drawItem(g,it,c.x,c.y,0.16+(idx%2?0.10:-0.08),0.52);
     });
 
     /* balcony railing in front */
